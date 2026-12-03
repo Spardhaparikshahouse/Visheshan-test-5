@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>विशेषण ऑनलाइन टेस्ट – Hard Level 2</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f6fb;color:#182235;margin:0;padding:16px}
+.wrap{max-width:850px;margin:auto}.hero{background:#173b70;color:white;padding:22px;border-radius:16px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:5px}.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.pill{background:#fff;color:#173b70;border-radius:20px;padding:7px 12px;font-weight:bold}
+.question{background:white;margin:14px 0;padding:17px;border-radius:12px;box-shadow:0 2px 8px #0000000d}
+.question h3{font-size:18px;margin:0 0 12px}.opt{display:block;padding:10px;margin:7px 0;border:1px solid #d7dfeb;border-radius:9px;cursor:pointer}
+.opt input{margin-right:8px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:10px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+#submit{background:#176b45;color:white}#reset{background:#e4eaf3;color:#17243b}
+#result{display:none;background:#eaf7ef;border:1px solid #9ed4b2;padding:18px;border-radius:12px;font-size:18px;font-weight:bold}
+.explain{display:none;margin-top:10px;background:#f2f7ff;padding:10px;border-radius:8px;font-size:15px}
+.correct{border-color:#229653!important;background:#eaf8ef}.wrong{border-color:#d44848!important;background:#fff0f0}
+footer{text-align:center;color:#66758a;margin:20px}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+<h1>📚 स्पर्धा परीक्षा हाऊस</h1>
+<p>मराठी व्याकरण – विशेषण</p>
+<h2>Hard Level 2 | ऑनलाइन टेस्ट</h2>
+<div class="meta"><span class="pill">२५ प्रश्न</span><span class="pill">MPSC स्तर</span><span class="pill">वेळ: २५ मिनिटे</span></div>
+</header>
+<div id="quiz"></div>
+<div class="buttons"><button id="submit" onclick="submitQuiz()">उत्तर तपासा व गुण पाहा</button><button id="reset" onclick="location.reload()">पुन्हा टेस्ट द्या</button></div>
+<div id="result"></div>
+<footer>स्पर्धा परीक्षा हाऊस • सराव करा, प्रगती करा!</footer>
+</div>
+<script>
+const qs=[
+["‘सर्व विद्यार्थी सभागृहात उपस्थित होते.’ या वाक्यातील ‘सर्व’ हे कोणते विशेषण?",["गुणवाचक","संख्यावाचक","सार्वनामिक","अनिश्चित संख्यावाचक"],2,"‘सर्व’ हे सर्वनामापासून बनलेले आणि नामापूर्वी आलेले सार्वनामिक विशेषण आहे."],
+["‘दुप्पट मेहनत केल्यास यश मिळेल.’ ‘दुप्पट’ हे कोणते विशेषण?",["क्रमवाचक","आवृत्तिवाचक संख्यावाचक","गुणवाचक","सार्वनामिक"],1,"दुप्पट, तिप्पट इ. आवृत्ती किंवा पटीचा बोध करतात."],
+["‘त्याने पाच किलो तांदूळ आणले.’ येथे ‘पाच’ कोणत्या प्रकारचे विशेषण?",["गणनावाचक संख्यावाचक","क्रमवाचक","अनिश्चित संख्यावाचक","गुणवाचक"],0,"‘पाच’ ही निश्चित संख्या सांगते; म्हणून गणनावाचक संख्यावाचक."],
+["‘थोडे पाणी प्यावे.’ ‘थोडे’ हे कोणते विशेषण?",["गुणवाचक","अनिश्चित संख्यावाचक","क्रमवाचक","सार्वनामिक"],1,"पाण्याचे निश्चित प्रमाण सांगितलेले नाही."],
+["‘पहिल्या क्रमांकाचा विद्यार्थी’ यातील ‘पहिल्या’चे वर्गीकरण कोणते?",["गणनावाचक","आवृत्तिवाचक","क्रमवाचक संख्यावाचक","गुणवाचक"],2,"क्रम किंवा स्थान दर्शविणारे क्रमवाचक संख्यावाचक विशेषण."],
+["‘हा निर्णय योग्य आहे.’ ‘हा’ हे कोणते?",["दर्शक सार्वनामिक विशेषण","गुणवाचक","संबंधवाचक","संख्यावाचक"],0,"‘हा’ निर्णयाकडे निर्देश करतो."],
+["‘काही लोकांनी मदत केली.’ ‘काही’ हे कोणते?",["गणनावाचक","अनिश्चित संख्यावाचक","गुणवाचक","क्रमवाचक"],1,"लोकांची संख्या अनिश्चित आहे."],
+["‘निळसर आकाश’ यातील ‘निळसर’ कोणते विशेषण?",["परिमाणवाचक","गुणवाचक","सार्वनामिक","संख्यावाचक"],1,"रंगाचा गुण/छटा दर्शविते."],
+["‘प्रत्येक विद्यार्थ्याने वही आणावी.’ ‘प्रत्येक’ कोणते?",["दर्शक","प्रश्नार्थक","वितरणवाचक सार्वनामिक विशेषण","गुणवाचक"],2,"प्रत्येक व्यक्तीला स्वतंत्रपणे लागू होते."],
+["‘किती पुस्तके वाचलीस?’ ‘किती’ कोणते विशेषण?",["प्रश्नार्थक सार्वनामिक विशेषण","गुणवाचक","अनिश्चित संख्यावाचक","क्रमवाचक"],0,"प्रश्न विचारण्यासाठी नामाबरोबर वापरले आहे."],
+["‘सातवा अध्याय कठीण आहे.’ ‘सातवा’ कोणते?",["गणनावाचक","क्रमवाचक संख्यावाचक","आवृत्तिवाचक","अनिश्चित"],1,"अध्यायाचा क्रम दर्शविते."],
+["‘भरपूर धान्य साठवले.’ ‘भरपूर’ कोणते?",["परिमाणवाचक विशेषण","क्रमवाचक","दर्शक सार्वनामिक","गुणवाचक"],0,"धान्याचे प्रमाण दर्शविते."],
+["‘माझे पुस्तक हरवले.’ ‘माझे’ कोणते?",["गुणवाचक","संबंधवाचक सार्वनामिक विशेषण","संख्यावाचक","प्रश्नार्थक"],1,"मालकी/संबंध दर्शविते."],
+["‘अनेक कारणे पुढे आली.’ ‘अनेक’ कोणते?",["अनिश्चित संख्यावाचक","गुणवाचक","क्रमवाचक","गणनावाचक"],0,"संख्या निश्चित नसून अनेक असा बोध."],
+["‘लाल फुलांचा गुच्छ’ यातील विशेषण कोणते?",["गुच्छ","फुलांचा","लाल","यापैकी नाही"],2,"‘लाल’ फुलांचा रंग/गुण सांगतो."],
+["‘दोन्ही बाजू बंद होत्या.’ ‘दोन्ही’ कोणत्या प्रकारात?",["गुणवाचक","समूहवाचक संख्यावाचक","क्रमवाचक","परिमाणवाचक"],1,"दोनही घटकांचा समूह/समावेश दर्शविते."],
+["‘कमी खर्चात काम झाले.’ ‘कमी’ कोणते?",["परिमाणवाचक विशेषण","गुणवाचक","दर्शक","क्रमवाचक"],0,"खर्चाचे प्रमाण कमी असल्याचे सांगते."],
+["‘असा प्रश्न परीक्षेत आला.’ ‘असा’ कोणते?",["प्रश्नार्थक","दर्शक सार्वनामिक विशेषण","गुणवाचक","अनिश्चित संख्यावाचक"],1,"प्रश्नाचा प्रकार निर्देशित करतो."],
+["‘सुंदरतेपेक्षा सुंदर चित्र’ या प्रयोगात ‘सुंदर’ कोणत्या शब्दप्रकाराचे?",["नाम","क्रियापद","विशेषण","क्रियाविशेषण"],2,"चित्र या नामाचा गुण सांगणारा शब्द विशेषण."],
+["‘चारही उमेदवार पात्र ठरले.’ ‘चारही’ कोणते?",["गणनावाचक संख्यावाचक","समूह/समावेशक संख्यावाचक","क्रमवाचक","अनिश्चित"],1,"चारही उमेदवारांचा पूर्ण समावेश दर्शविते."],
+["‘जितके श्रम, तितके फळ.’ ‘जितके’ कोणते?",["संबंधवाचक सार्वनामिक विशेषण","गुणवाचक","क्रमवाचक","अनिश्चित संख्यावाचक"],0,"‘जितके-तितके’ संबंध दाखवणारे सार्वनामिक विशेषण."],
+["‘कडू औषध’ यातील ‘कडू’ कोणते?",["परिमाणवाचक","गुणवाचक","संख्यावाचक","सार्वनामिक"],1,"चवीचा गुण दर्शविते."],
+["‘अर्धा तास थांबा.’ ‘अर्धा’ कोणते?",["अपूर्णांकवाचक संख्यावाचक","क्रमवाचक","गुणवाचक","अनिश्चित"],0,"पूर्ण संख्येचा भाग दर्शविते."],
+["‘कोणता मार्ग निवडला?’ ‘कोणता’ कोणते?",["दर्शक","प्रश्नार्थक सार्वनामिक विशेषण","गुणवाचक","संख्यावाचक"],1,"मार्गाबद्दल प्रश्न विचारतो."],
+["‘स्वतःची जबाबदारी ओळखा.’ ‘स्वतःची’ कोणते?",["आत्मवाचक सार्वनामिक विशेषण","गुणवाचक","गणनावाचक","क्रमवाचक"],0,"स्वतःकडे निर्देश करणारे सार्वनामिक विशेषण."]
+];
+const letters=["A","B","C","D"];
+const quiz=document.getElementById("quiz");
+qs.forEach((q,i)=>{
+ let opts=q[1].map((v,j)=>({v,orig:j}));
+ // deterministic shuffle, distribute answer keys across positions
+ for(let k=opts.length-1;k>0;k--){let x=(i*7+k*3+1)%(k+1);[opts[k],opts[x]]=[opts[x],opts[k]];}
+ let correct=opts.findIndex(o=>o.orig===q[2]);
+ let div=document.createElement("section");div.className="question";div.dataset.correct=correct;
+ div.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`+opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${letters[j]}) ${o.v}</label>`).join("")+`<div class="explain">योग्य उत्तर: ${letters[correct]} — ${q[1][q[2]]}<br>${q[3]}</div>`;
+ quiz.appendChild(div);
+});
+function submitQuiz(){
+ let score=0;document.querySelectorAll(".question").forEach((box,i)=>{
+  let ans=box.querySelector("input:checked");let correct=+box.dataset.correct;
+  box.querySelectorAll(".opt").forEach((o,j)=>{o.classList.remove("correct","wrong");if(j===correct)o.classList.add("correct");});
+  if(ans){if(+ans.value===correct)score++;else box.querySelectorAll(".opt")[+ans.value].classList.add("wrong");}
+  box.querySelector(".explain").style.display="block";
+ });
+ let r=document.getElementById("result");r.style.display="block";r.innerHTML=`तुमचा निकाल: ${score} / ${qs.length} गुण (${Math.round(score/qs.length*100)}%)<br><span style="font-size:15px">हिरवा पर्याय योग्य उत्तर दर्शवितो. लाल रंगात तुमचे चुकीचे उत्तर दिसेल.</span>`;
+ r.scrollIntoView({behavior:"smooth"});
+}
+</script></body></html>
